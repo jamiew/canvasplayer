@@ -145,6 +145,12 @@ describe('progress', () => {
   const p = prepare({ strokes: [{ points: [[0, 0, 0], [0.1, 0, 1], [0.2, 0, 2], [0.3, 0, 3]] }] });
   const at = t => progress(p.strokes, t)[0];
 
+  test('includes all simultaneous points before interpolating', () => {
+    const strokes = [{ points: [[0, 0, 1], [1, 0, 1], [2, 0, 3]] }];
+    assert.deepEqual(progress(strokes, 1), [{ count: 2, partial: 0 }]);
+    assert.deepEqual(progress(strokes, 2), [{ count: 2, partial: 0.5 }]);
+  });
+
   test('within-stroke rhythm is left alone', () => assert.ok(near(p.duration, 3)));
   test('one point at t=0', () => assert.equal(at(0).count, 1));
   test('two points at t=1.5, halfway to the next', () => {
